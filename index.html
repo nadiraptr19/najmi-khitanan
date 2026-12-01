@@ -571,6 +571,10 @@ footer{background:#f0c880!important;animation:none!important}
 #cover .bg{background-color:transparent}
 #gate{background-color:#f2b46a}
 
+/* tombol musik di atas cover + petunjuk suara */
+#music{z-index:120;background:rgba(90,15,26,.92);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.cover-hint{margin-top:10px;font-size:.72rem;letter-spacing:.06em;color:#5a0f1a;opacity:.85}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}#fx{display:none}}
 </style>
 </head>
@@ -608,6 +612,7 @@ footer{background:#f0c880!important;animation:none!important}
       <div class="cover-date" data-k="tanggalPendek"></div>
       <div class="guest">Kepada Yth. Bapak/Ibu/Saudara/i<b id="guestName">Tamu Undangan</b></div>
       <button class="btn glow" id="openBtn">Buka Undangan</button>
+      <div class="cover-hint">♪ Nyalakan suara ponsel Anda</div>
     </div>
   </div>
 </div>
@@ -1001,6 +1006,12 @@ bgm.addEventListener('error', () => { mb.hidden = true; });
 bgm.addEventListener('play', () => mb.classList.add('playing'));
 bgm.addEventListener('pause', () => mb.classList.remove('playing'));
 mb.onclick = () => bgm.paused ? bgm.play().catch(()=>{}) : bgm.pause();
+// tombol musik langsung terlihat sejak cover; sentuhan pertama di mana pun memulai lagu
+mb.hidden = false;
+document.addEventListener('pointerdown', e => {
+  if (e.target.closest && e.target.closest('#music')) return;
+  if (bgm.paused) bgm.play().catch(()=>{});
+}, {once:true});
 
 $('openBtn').onclick = () => {
   $('cover').classList.add('open');
